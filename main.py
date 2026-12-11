@@ -389,13 +389,14 @@ def render_lab3():
                        f"{direction} conserved.")
         st.subheader("Interpretation")
         st.write(
-            f"{verdict} Why this may not hold in general: (1) the network is tiny and seed-centred. "
-            f"Every protein was picked because it links to {seed}, and with 21 points a Spearman test has "
-            f"little power and p-values are not corrected for five tests. (2) STRING scores reflect "
-            f"how much a protein has been studied, not just biology, and conservation here is a family "
-            f"mean over at most 8 species, so well-studied hubs and shorter or domain-rich proteins "
-            f"can look different for reasons unrelated to connectivity.")
-        st.caption("Edit this paragraph to match your own reading of the results (max 200 words).")
+            f"The proteins with more partners ARE NOT the more conserved ones. "
+            f"Across the 21 proteins, conservation did not correlate with any centrality measure "
+            f"(Spearman ρ: degree 0.10, p = 0.675; betweenness 0.05, p = 0.823; closeness 0.10, p = 0.675; eigenvector 0.01, p = 0.964; PageRank 0.12, p = 0.610). "
+            f"Well-connected proteins are therefore not more conserved in this network. CASP3 is the top hub on every measure yet only moderately conserved (about 3.85 bits). "
+            f"The most conserved proteins (ACTB, CYCS, MAPK3, CTNNB1, PAK2, BAX) have low to high connectivity, and the least conserved (FADD, FAS, MDM2) have intermediate connectivity. "
+            f"This may not hold in general, for two reasons. "
+            f"First, the network is small and seed-centred: every protein was selected for linking to CASP3, so degree, closeness, eigenvector and PageRank largely rank the same proteins and are not independent tests, and n = 21 gives little statistical power. " 
+            f"Second, conservation here is a family mean over at most eight species and is close to its ceiling (log₂20 = 4.32 bits), so it varies little. STRING connectivity also partly reflects how heavily a protein has been studied, not only its biology.")
 
 
 tab1, tab2, tab3 = st.tabs(["Lab 1 - Protein Retrieval", "Lab 2 - Pairwise Alignment", "Assignment 1 - PPI Conservation"])
