@@ -17,5 +17,5 @@ save_family_json(chosen, families)
 net = retrieve_network_string(chosen)
 print(f"Network: {len(net)} edges")
 fam_json = json.loads((DATA_DIR / "families.json").read_text())
-print(all_conservation(fam_json).round(3))  # computes and caches every MSA
+print(all_conservation(fam_json).round(3))
 print("Done. Data in", DATA_DIR)
