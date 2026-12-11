@@ -7,7 +7,7 @@ import networkx as nx
 import pandas as pd
 from scipy.stats import spearmanr
 
-import ppi_pipeline as pp
+import pipeline as pp
 
 
 from Bio import Entrez
