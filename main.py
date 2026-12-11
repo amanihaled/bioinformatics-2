@@ -100,7 +100,6 @@ def align(seq1, seq2, mode, match, mismatch, gap):
     P = [[STOP] * (m + 1) for _ in range(n + 1)]
     is_global = mode == "global"
 
-    # Initialisation
     if is_global:
         for i in range(1, n + 1):
             H[i][0] = i * gap
@@ -281,7 +280,7 @@ def render_lab2():
     else:
         st.markdown(matrix_html(seq1, seq2, res["H"], res["P"], [(-1, -1)]), unsafe_allow_html=True)
 
-#LAB3 - PPI network centrality vs conservation (seed: CASP3)
+#ASSIGNMENT 1 START HERE
 @st.cache_data
 def load_ppi_data():
     fam, net, retrieved = pp.load_cached()
@@ -304,7 +303,6 @@ def render_lab3():
 
     tab1, tab2, tab3, tab4 = st.tabs(["1 · PPI data", "2 · Centrality", "3 · Conservation", "4 · Analysis"])
 
-    # ---- 1. PPI data ---------------------------------------------------------- #
     with tab1:
         c1, c2 = st.columns(2)
         c1.metric("Nodes", G.number_of_nodes())
@@ -322,7 +320,6 @@ def render_lab3():
         st.pyplot(fig)
         st.caption("Node size ∝ degree; edge width ∝ STRING score; seed in red.")
 
-    # ---- 2. Centrality -------------------------------------------------------- #
     with tab2:
         st.write("Five centralities per protein (NetworkX, unweighted). Colour = column-wise "
                  "rank, so the darkest cell is that measure's top protein.")
@@ -333,9 +330,8 @@ def render_lab3():
                     "paths; Closeness = few steps to everyone; Eigenvector/PageRank = linked to "
                     "well-linked proteins. In a seed-centred network the seed tops most columns by design.")
 
-    # ---- 3. Conservation ------------------------------------------------------ #
     with tab3:
-        prot = st.selectbox("Protein", proteins, index=0)
+        prot = seed
         labels, aln = pp.family_alignment(fam["families"][prot])
         percol = pp.column_conservation(aln)
         st.write(f"{len(aln)} sequences · {len(aln[0])} columns · family conservation score "
@@ -362,7 +358,6 @@ def render_lab3():
         st.caption("Blue = conserved column; grey = more than 50% gaps (excluded from the score).")
         st.line_chart(pd.Series([v if v is not None else float('nan') for v in percol], name="conservation (bits)"))
 
-    # ---- 4. Analysis ---------------------------------------------------------- #
     with tab4:
         df = cent.join(cons)
         rows = []
@@ -403,7 +398,7 @@ def render_lab3():
         st.caption("Edit this paragraph to match your own reading of the results (max 200 words).")
 
 
-tab1, tab2, tab3 = st.tabs(["Lab 1 - Protein Retrieval", "Lab 2 - Pairwise Alignment", "Lab 3 - PPI Conservation"])
+tab1, tab2, tab3 = st.tabs(["Lab 1 - Protein Retrieval", "Lab 2 - Pairwise Alignment", "Assignment 1 - PPI Conservation"])
 with tab1:
     render_lab1()
 with tab2:
