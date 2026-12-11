@@ -2,7 +2,7 @@
 Downloads STRING + UniProt data for the seed protein, saves every raw response
 with today's date under data/ppi_casp3/, and pre-computes all 21 alignments.
 After this, the Streamlit page needs no network access."""
-from ppi_pipeline import (DATA_DIR, SEED, all_conservation, retrieve_network_string,
+from pipeline import (DATA_DIR, SEED, all_conservation, retrieve_network_string,
                           retrieve_ppi_string, save_family_json, select_proteins)
 import json
 
