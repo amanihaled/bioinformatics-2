@@ -198,10 +198,17 @@ def render_matching_tab():
     seq = genome["sequence"]
     st.caption(f"Genome: {genome['description']} ({len(seq):,} bases). Offsets start at 0.")
 
-    upload = st.file_uploader("Reads file (FASTQ)", type=["fastq", "fq"], key="sm_file")
-    if upload is not None:
+    upload = st.file_uploader("Reads file (FASTQ): upload to replace the default",
+                              type=["fastq", "fq"], key="sm_file")
+    source = upload
+    if source is None and DEFAULT_READS.exists():
+        source = DEFAULT_READS
+        st.caption(f"Using the included file **{DEFAULT_READS.name}**.")
+
+    if source is not None:
         try:
-            reads = parse_fastq(upload.getvalue().decode("utf-8"))
+            data = source.read_bytes() if source is DEFAULT_READS else source.getvalue()
+            reads = parse_fastq(data.decode("utf-8"))
         except (ValueError, UnicodeDecodeError) as e:
             st.error(str(e))
             return
