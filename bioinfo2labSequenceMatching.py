@@ -308,7 +308,6 @@ def render_report_tab():
 
 
 def render_sequence_matching():
-    st.header("Lab 3 - Sequence Matching")
     tab1, tab2, tab3 = st.tabs(["1 · Genome", "2 · Matching", "3 · Report"])
     with tab1:
         render_genome_tab()
