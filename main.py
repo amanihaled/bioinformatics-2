@@ -8,7 +8,7 @@ import pandas as pd
 from scipy.stats import spearmanr
 
 import pipeline as pp
-from sequence_matching import render_sequence_matching
+from bioinfo2labSequenceMatching import render_sequence_matching
 
 
 from Bio import Entrez
