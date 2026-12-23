@@ -8,6 +8,7 @@ import pandas as pd
 from scipy.stats import spearmanr
 
 import pipeline as pp
+from sequence_matching import render_sequence_matching
 
 
 from Bio import Entrez
@@ -399,10 +400,12 @@ def render_lab3():
             f"Second, conservation here is a family mean over at most eight species and is close to its ceiling (log₂20 = 4.32 bits), so it varies little. STRING connectivity also partly reflects how heavily a protein has been studied, not only its biology.")
 
 
-tab1, tab2, tab3 = st.tabs(["Lab 1 - Protein Retrieval", "Lab 2 - Pairwise Alignment", "Assignment 1 - PPI Conservation"])
+tab1, tab2, tab3, tab4 = st.tabs(["Lab 1 - Protein Retrieval", "Lab 2 - Pairwise Alignment", "Assignment 1 - PPI Conservation", "Sequence Matching"])
 with tab1:
     render_lab1()
 with tab2:
     render_lab2()
 with tab3:
     render_lab3()
+with tab4:
+    render_sequence_matching()
