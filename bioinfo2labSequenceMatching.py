@@ -10,6 +10,7 @@ SAMPLES = {
     "Escherichia phage phiX174 (NC_001422.1)": "NC_001422.1",
 }
 OTHER = "Other NCBI accession"
+DEFAULT_READS = Path(__file__).parent / "data" / "lambda_sim_reads.fastq"
 
 def naive(p, t):
     """Return every offset of pattern p in text t, checking each alignment."""
